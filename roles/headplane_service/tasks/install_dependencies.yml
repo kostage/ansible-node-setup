@@ -36,7 +36,7 @@
 - name: 'Install nvm (Node Version Manager) for headplane service user'
   become_user: "{{ headplane_user }}"
   ansible.builtin.shell:
-    cmd: curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+    cmd: curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/{{ nvm_version }}/install.sh | bash
     creates: "/home/{{ headplane_user }}/.nvm/nvm.sh"
 
 - name: 'Install Node.js using nvm for headplane service user'
@@ -56,7 +56,7 @@
 - name: 'Check if pnpm is already installed'
   become_user: "{{ headplane_user }}"
   ansible.builtin.stat:
-    path: "/home/{{ headplane_user }}/.nvm/versions/node/{{ nodejs_version }}/bin/pnpm"
+    path: "/home/{{ headplane_user }}/.nvm/versions/node/v{{ nodejs_version }}/bin/pnpm"
   register: pnpm_stat
 
 - name: 'Install pnpm for headplane user'
@@ -65,7 +65,7 @@
     cmd: |
       export NVM_DIR="$HOME/.nvm"
       [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-      npm install -g pnpm
+      npm install -g pnpm@{{ pnpm_version }}
     executable: /bin/bash
   environment:
     HOME: "/home/{{ headplane_user }}"

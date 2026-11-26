@@ -3,7 +3,7 @@ ssh_port: 22
 ansible_become_password: "{{ lookup('keepass', 'headplane/root', 'password') }}"
 
 # SSH key paths for different connection stages
-ssh_root_key_path: '/Users/kostage/Doroshenko/nodes/vultrssh'
+ssh_root_key_path: '/Users/kostage/Doroshenko/nodes/1vds'
 
 node:
   ip: "{{ lookup('keepass', 'headplane/ip', 'password') }}"

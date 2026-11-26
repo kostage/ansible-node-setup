@@ -42,5 +42,7 @@
     dest: '{{ headplane_config_dir }}/config.yaml'
     owner: "{{ headplane_user }}"
     group: "{{ headplane_user }}"
-    mode: '0644'
+    # 0600: file holds cookie_secret + pre_authkey; only the headplane service
+    # reads it, so it must not be world/group readable.
+    mode: '0600'
   notify: restart headplane 

@@ -59,50 +59,52 @@
     - name: 'Import role'
       ansible.builtin.import_role:
         name: nginxinc.nginx
+      vars:
+        nginx_setup: upgrade
 
-- name: 'Install root cert to allow prometheus scrape nodes'
-  hosts: headplane_servers
-  become: true
-  remote_user: "{{ user.name }}"
-  vars:
-    ansible_ssh_private_key_file: "{{ user.ssh_key_path }}/{{ user.ssh_key_file }}"
-  tasks:
-    - name: 'Import root_cert_install role'
-      ansible.builtin.import_role:
-        name: root_cert_install
+# - name: 'Install root cert to allow prometheus scrape nodes'
+#   hosts: headplane_servers
+#   become: true
+#   remote_user: "{{ user.name }}"
+#   vars:
+#     ansible_ssh_private_key_file: "{{ user.ssh_key_path }}/{{ user.ssh_key_file }}"
+#   tasks:
+#     - name: 'Import root_cert_install role'
+#       ansible.builtin.import_role:
+#         name: root_cert_install
 
-- name: 'Install Node Exporter'
-  hosts: headplane_servers
-  become: true
-  remote_user: "{{ user.name }}"
-  vars:
-    ansible_ssh_private_key_file: "{{ user.ssh_key_path }}/{{ user.ssh_key_file }}"
-  tasks:
-    - name: 'Import node_exporter role'
-      ansible.builtin.import_role:
-        name: prometheus.prometheus.node_exporter
+# - name: 'Install Node Exporter'
+#   hosts: headplane_servers
+#   become: true
+#   remote_user: "{{ user.name }}"
+#   vars:
+#     ansible_ssh_private_key_file: "{{ user.ssh_key_path }}/{{ user.ssh_key_file }}"
+#   tasks:
+#     - name: 'Import node_exporter role'
+#       ansible.builtin.import_role:
+#         name: prometheus.prometheus.node_exporter
 
-- name: 'Install prometheus'
-  hosts: headplane_servers
-  become: true
-  remote_user: "{{ user.name }}"
-  vars:
-    ansible_ssh_private_key_file: "{{ user.ssh_key_path }}/{{ user.ssh_key_file }}"
-  tasks:
-    - name: 'Import prometheus role'
-      ansible.builtin.import_role:
-        name: prometheus
+# - name: 'Install prometheus'
+#   hosts: headplane_servers
+#   become: true
+#   remote_user: "{{ user.name }}"
+#   vars:
+#     ansible_ssh_private_key_file: "{{ user.ssh_key_path }}/{{ user.ssh_key_file }}"
+#   tasks:
+#     - name: 'Import prometheus role'
+#       ansible.builtin.import_role:
+#         name: prometheus
 
-- name: 'Install alertmanager'
-  hosts: headplane_servers
-  become: true
-  remote_user: "{{ user.name }}"
-  vars:
-    ansible_ssh_private_key_file: "{{ user.ssh_key_path }}/{{ user.ssh_key_file }}"
-  tasks:
-    - name: 'Import prometheus.prometheus.alertmanager'
-      ansible.builtin.import_role:
-        name: prometheus.prometheus.alertmanager
+# - name: 'Install alertmanager'
+#   hosts: headplane_servers
+#   become: true
+#   remote_user: "{{ user.name }}"
+#   vars:
+#     ansible_ssh_private_key_file: "{{ user.ssh_key_path }}/{{ user.ssh_key_file }}"
+#   tasks:
+#     - name: 'Import prometheus.prometheus.alertmanager'
+#       ansible.builtin.import_role:
+#         name: prometheus.prometheus.alertmanager
 
 - name: 'Install Headscale'
   hosts: headplane_servers

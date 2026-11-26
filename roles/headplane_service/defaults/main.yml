@@ -18,7 +18,11 @@ headscale_config_path: /etc/headscale/config.yaml
 headscale_socket_dir: /run/headscale
 
 # Node.js installation
-nodejs_version: "22" 
+# Pinned to the latest security-fixed 22.x LTS (2026-11-11) so it is never
+# below a patched version. Resolves CVE-2026-111497/123864/123865/123874/75.
+nodejs_version: "22.23.5"
+nvm_version: "v0.40.3"
+pnpm_version: "12.17.0"
 
 # Nginx basic authentication
 headplane_user: headplane
